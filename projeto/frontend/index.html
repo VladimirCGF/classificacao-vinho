@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classificação de Vinho: Tinto ou Branco</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #1e293b;
+      padding: 32px;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+
+    p {
+      color: #cbd5e1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #e2e8f0;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: white;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    input::placeholder {
+      color: #64748b;
+    }
+
+    input.invalido {
+      border-color: #ef4444;
+    }
+
+    .botoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .principal {
+      grid-column: 1 / -1;
+      background: #2563eb;
+    }
+
+    .principal:hover {
+      background: #1d4ed8;
+    }
+
+    .exemplo {
+      background: #334155;
+      font-size: 15px;
+    }
+
+    .exemplo:hover {
+      background: #475569;
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #020617;
+      font-size: 22px;
+      display: none;
+    }
+
+    .result.tinto {
+      border-left: 8px solid #8B1E3F;
+    }
+
+    .result.branco {
+      border-left: 8px solid #E8D9A0;
+    }
+
+    .error {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #7f1d1d;
+      color: white;
+      display: none;
+    }
+
+    .aviso {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Classificação de Vinho: Tinto ou Branco</h1>
+    <p>Informe os resultados da análise físico-química do vinho para o modelo de classificação treinado indicar se ele é
+      tinto ou branco.</p>
+
+    <div class="grid">
+      <div>
+        <label for="acidez_fixa">Acidez fixa (g/dm³)</label>
+        <input id="acidez_fixa" type="number" step="0.1" min="3.8" max="15.9"
+          placeholder="Intervalo aceito: 3,8 a 15,9" />
+      </div>
+
+      <div>
+        <label for="acidez_volatil">Acidez volátil (g/dm³)</label>
+        <input id="acidez_volatil" type="number" step="0.01" min="0.08" max="1.58"
+          placeholder="Intervalo aceito: 0,08 a 1,58" />
+      </div>
+
+      <div>
+        <label for="acido_citrico">Ácido cítrico (g/dm³)</label>
+        <input id="acido_citrico" type="number" step="0.01" min="0" max="1.66"
+          placeholder="Intervalo aceito: 0 a 1,66" />
+      </div>
+
+      <div>
+        <label for="acucar_residual">Açúcar residual (g/dm³)</label>
+        <input id="acucar_residual" type="number" step="0.1" min="0.6" max="65.8"
+          placeholder="Intervalo aceito: 0,6 a 65,8" />
+      </div>
+
+      <div>
+        <label for="cloretos">Cloretos (g/dm³)</label>
+        <input id="cloretos" type="number" step="0.001" min="0.009" max="0.611"
+          placeholder="Intervalo aceito: 0,009 a 0,611" />
+      </div>
+
+      <div>
+        <label for="so2_livre">Dióxido de enxofre livre (mg/dm³)</label>
+        <input id="so2_livre" type="number" step="1" min="1" max="289" placeholder="Intervalo aceito: 1 a 289" />
+      </div>
+
+      <div>
+        <label for="so2_total">Dióxido de enxofre total (mg/dm³)</label>
+        <input id="so2_total" type="number" step="1" min="6" max="440" placeholder="Intervalo aceito: 6 a 440" />
+      </div>
+
+      <div>
+        <label for="densidade">Densidade (g/cm³)</label>
+        <input id="densidade" type="number" step="0.0001" min="0.98711" max="1.03898"
+          placeholder="Intervalo aceito: 0,98711 a 1,03898" />
+      </div>
+
+      <div>
+        <label for="ph">pH</label>
+        <input id="ph" type="number" step="0.01" min="2.72" max="4.01" placeholder="Intervalo aceito: 2,72 a 4,01" />
+      </div>
+
+      <div>
+        <label for="sulfatos">Sulfatos (g/dm³)</label>
+        <input id="sulfatos" type="number" step="0.01" min="0.22" max="2" placeholder="Intervalo aceito: 0,22 a 2,00" />
+      </div>
+
+      <div>
+        <label for="alcool">Teor alcoólico (% vol.)</label>
+        <input id="alcool" type="number" step="0.1" min="8" max="14.9" placeholder="Intervalo aceito: 8,0 a 14,9" />
+      </div>
+    </div>
+
+    <div class="botoes">
+      <button class="exemplo" onclick="preencher(EXEMPLO_TINTO)">Preencher exemplo de tinto</button>
+      <button class="exemplo" onclick="preencher(EXEMPLO_BRANCO)">Preencher exemplo de branco</button>
+      <button class="principal" onclick="predict()">Classificar vinho</button>
+    </div>
+
+    <div class="result" id="result"></div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    const FIELDS = [
+      "acidez_fixa", "acidez_volatil", "acido_citrico", "acucar_residual",
+      "cloretos", "so2_livre", "so2_total", "densidade", "ph",
+      "sulfatos", "alcool"
+    ];
+
+    // Medianas de cada tipo no dataset unificado
+    const EXEMPLO_TINTO = {
+      acidez_fixa: 7.9, acidez_volatil: 0.52, acido_citrico: 0.26, acucar_residual: 2.2,
+      cloretos: 0.079, so2_livre: 14, so2_total: 38, densidade: 0.9967, ph: 3.31,
+      sulfatos: 0.62, alcool: 10.2
+    };
+
+    const EXEMPLO_BRANCO = {
+      acidez_fixa: 6.8, acidez_volatil: 0.26, acido_citrico: 0.32, acucar_residual: 4.7,
+      cloretos: 0.042, so2_livre: 33, so2_total: 133, densidade: 0.9935, ph: 3.18,
+      sulfatos: 0.48, alcool: 10.4
+    };
+
+    function preencher(exemplo) {
+      for (const field of FIELDS) {
+        const element = document.getElementById(field);
+        element.value = exemplo[field];
+        element.classList.remove("invalido");
+      }
+    }
+
+    async function predict() {
+      const payload = {};
+      const errorBox = document.getElementById("error");
+      const resultBox = document.getElementById("result");
+      const problemas = [];
+
+      errorBox.style.display = "none";
+      resultBox.style.display = "none";
+
+      for (const field of FIELDS) {
+        const element = document.getElementById(field);
+        const label = document.querySelector(`label[for="${field}"]`).textContent;
+        const value = parseFloat(element.value);
+        const min = parseFloat(element.min);
+        const max = parseFloat(element.max);
+
+        element.classList.remove("invalido");
+
+        if (Number.isNaN(value)) {
+          problemas.push(`${label}: campo vazio ou inválido.`);
+          element.classList.add("invalido");
+        } else if (value < min || value > max) {
+          problemas.push(`${label}: fora do intervalo aceito (${element.min} a ${element.max}).`);
+          element.classList.add("invalido");
+        } else {
+          payload[field] = value;
+        }
+      }
+
+      if (problemas.length > 0) {
+        errorBox.innerHTML = "Corrija os campos antes de classificar:<br>" + problemas.join("<br>");
+        errorBox.style.display = "block";
+        return;
+      }
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(JSON.stringify(data));
+        }
+
+        const tipo = data.tipo_previsto;
+
+        resultBox.className = "result " + tipo;
+        resultBox.innerHTML = "Tipo previsto: <strong>" + (tipo === "tinto" ? "Vinho tinto" : "Vinho branco") + "</strong>";
+        resultBox.style.display = "block";
+
+      } catch (error) {
+        errorBox.innerHTML = "Erro ao executar a classificação. Verifique se o backend está ativo e se o modelo PMML foi carregado corretamente.";
+        errorBox.style.display = "block";
+      }
+    }
+  </script>
+</body>
+
+</html>
